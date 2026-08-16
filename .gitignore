@@ -1,0 +1,88 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.env
+.venv
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+pip-wheel-metadata/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+wandb/
+
+# Checkpoints and outputs
+outputs/
+checkpoints/
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# Data
+data/
+datasets/
+*.jsonl
+*.parquet
+
+# Cache
+.cache/
+.hf_cache/
+~/.cache/huggingface/
+
+# Testing
+.coverage
+.pytest_cache/
+htmlcov/
+
+# Type checking
+.mypy_cache/
+.pyre/
+.pyright/
+
+# Linting
+.ruff_cache/
+
+# Documentation
+docs/_build/
+site/
+
+# Environment variables
+.env.local
+.env.*.local
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Profiling
+*.prof
+*.pstats
+
+# Temporary files
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Model files (large)
+*.gguf
+*.ggml

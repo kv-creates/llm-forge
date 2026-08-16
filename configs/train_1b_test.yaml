@@ -1,0 +1,144 @@
+model:
+  architecture:
+    model_type: "llama"
+    hidden_size: 2048
+    num_hidden_layers: 16
+    num_attention_heads: 16
+    num_key_value_heads: 4
+    intermediate_size: 5504
+    vocab_size: 32000
+    max_position_embeddings: 2048
+    rms_norm_eps: 1.0e-6
+    rope_theta: 10000.0
+    attention_dropout: 0.0
+    hidden_dropout: 0.0
+    initializer_range: 0.02
+    tie_word_embeddings: true
+    use_cache: true
+    pad_token_id: null
+    bos_token_id: 1
+    eos_token_id: 2
+    pretraining_tp: 1
+
+  quantization: null
+  lora:
+    r: 8
+    alpha: 16
+    dropout: 0.05
+    target_modules:
+      - "q_proj"
+      - "k_proj"
+      - "v_proj"
+      - "o_proj"
+      - "gate_proj"
+      - "up_proj"
+      - "down_proj"
+    bias: "none"
+    task_type: "CAUSAL_LM"
+    modules_to_save: null
+
+  pretrained_model_name_or_path: null
+  tokenizer_name_or_path: null
+  torch_dtype: "float16"
+  trust_remote_code: false
+  use_flash_attention: true
+  gradient_checkpointing: true
+  low_cpu_mem_usage: true
+
+trainer:
+  output_dir: "./outputs"
+  num_train_epochs: 1
+  max_steps: 100
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 2
+  eval_strategy: "steps"
+  eval_steps: 25
+  save_strategy: "steps"
+  save_steps: 25
+  save_total_limit: 2
+  logging_steps: 5
+  logging_dir: null
+  report_to:
+    - "tensorboard"
+  run_name: "test-run"
+  seed: 42
+  data_seed: null
+  fp16: false
+  bf16: false
+  tf32: true
+  dataloader_num_workers: 2
+  dataloader_pin_memory: true
+  remove_unused_columns: false
+  label_names: null
+  load_best_model_at_end: true
+  metric_for_best_model: "eval_loss"
+  greater_is_better: false
+  ignore_data_skip: false
+  fsdp: null
+  fsdp_config: null
+  deepspeed: null
+  accelerator_config: null
+  optimizer:
+    name: "adamw_torch"
+    learning_rate: 5.0e-4
+    weight_decay: 0.01
+    beta1: 0.9
+    beta2: 0.999
+    eps: 1.0e-8
+    max_grad_norm: 1.0
+    lr_scheduler_type: "cosine"
+    warmup_ratio: 0.1
+    warmup_steps: 0
+    num_cycles: 0.5
+
+data:
+  train_file: null
+  validation_file: null
+  test_file: null
+  dataset_name: "tatsu-lab/alpaca"
+  dataset_config_name: null
+  text_column: "text"
+  max_seq_length: 512
+  preprocessing_num_workers: 2
+  overwrite_cache: false
+  validation_split_percentage: 10
+  streaming: false
+  shuffle_buffer_size: 1000
+  pack_sequences: true
+  add_eos_token: true
+  chat_template: null
+
+evaluation:
+  metrics:
+    - "perplexity"
+    - "accuracy"
+  eval_batch_size: 4
+  generation:
+    max_new_tokens: 128
+    temperature: 0.7
+    top_p: 0.9
+    top_k: 50
+    repetition_penalty: 1.1
+    do_sample: true
+    num_beams: 1
+    early_stopping: false
+    no_repeat_ngram_size: 0
+    pad_token_id: null
+    eos_token_id: null
+  benchmark_datasets: []
+  few_shot_samples: 0
+
+wandb:
+  enabled: false
+  project: "llm-forge"
+  entity: null
+  tags: []
+  notes: null
+  watch: "gradients"
+  log_model: false
+
+experiment_name: "llm-forge-test"
+resume_from_checkpoint: null
+mixed_precision: "no"
+compile_model: false
